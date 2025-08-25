@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #Mail {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 320px;
+        }
+
+        h1 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        label {
+            font-size: 14px;
+            text-align: left;
+        }
+
+        input,
+        select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="submit"] {
+            background: #00bcd4;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        input[type="submit"]:hover {
+            background: #0097a7;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="Mail">
+        <h1>Registration Form</h1>
+        <form onsubmit="return Data()">
+            <label for="firstName">First Name</label>
+            <input id="firstName" type="text">
+
+            <label for="lastName">Last Name</label>
+            <input id="lastName" type="text">
+
+            <label for="email">Email</label>
+            <input id="email" type="email">
+
+            <label for="PhoneNumber">Phone Number</label>
+            <input id="PhoneNumber" type="text">
+
+            <label for="country">Country</label>
+            <select id="country">
+                <option value="">-- Select Country --</option>
+                <option value="IN">India</option>
+                <option value="US">USA</option>
+                <option value="UK">UK</option>
+            </select>
+
+            <label for="Password">Password</label>
+            <input id="Password" type="password">
+
+            <label for="Confirm_Password">Confirm Password</label>
+            <input id="Confirm_Password" type="password">
+
+            <input type="submit" value="Submit Your Data">
+        </form>
+    </div>
+
+    <script>
+        function Data() {
+            let AllData = [
+                { id: "firstName" },
+                { id: "lastName" },
+                { id: "email" },
+                { id: "PhoneNumber" },
+                { id: "country" } 
+                { id: "Password" },
+                { id: "Confirm_Password" }
+            ];
+
+            for (let view of AllData) {
+                let ef = document.getElementById(view.id).value.trim();
+
+                if (!ef) {
+                    alert(`Please fill/select: ${view.id}`);
+                    return false;
+                }
+
+                if ((view.id === "firstName" || view.id === "lastName") && !isNaN(ef[0])) {
+                    alert(`${view.id} must start with a letter`);
+                    return false;
+                }
+                let regex = /^[A-Za-z0-9._%+-]+@[A-Za-z.-]+\.[A-Za-z]{2,}$/;
+                if (view.id === "email" && !regex.test(ef)) {
+                    alert("Please enter a valid email format");
+                    return false;
+                }
+            }
+
+            let password = document.getElementById("Password").value.trim();
+            let confirmPassword = document.getElementById("Confirm_Password").value.trim();
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return false;
+            }
+
+            alert("Thanks for submitting the form 🎉");
+            return true;
+        }
+    </script>
+</body>
+
+</html>
